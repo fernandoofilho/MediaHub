@@ -1,0 +1,14 @@
+[Unit]
+Description=MediaHub image server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/MediaHub
+Environment=MEDIAHUB_TRUST_PROXY=1
+ExecStart=/root/MediaHub/bin/mediahub serve -p 8181
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -38,6 +38,12 @@ curl -F "file=@foto.jpg" -F "folder=campanha" -H "X-API-Key: mh_..." http://127.
 
 Também aceita `Authorization: Bearer`. A resposta traz `id`, `url`, `hash`, `mime`, `size`, `width`, `height` e `deduplicated`.
 
+## Nginx na VPS
+
+Com o binário escutando em localhost (ex.: `./bin/mediahub serve -p 8181`), use o modelo em `deploy/nginx-vps.conf`: proxy para o app, entrega estática de `/i/` e TLS com Let's Encrypt. Defina `MEDIAHUB_TRUST_PROXY=1` no processo (veja `deploy/mediahub.service`).
+
+Com **Cloudflare** no DNS, use modo SSL **Full (strict)** na zona e o certificado de origem do Let's Encrypt no Nginx (ou um Origin Certificate da Cloudflare).
+
 ## Docker
 
 ```sh
