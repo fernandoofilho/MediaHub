@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -31,12 +32,28 @@ func main() {
 
 func run(cfg config.Config, args []string) error {
 	cmd := "serve"
-	if len(args) > 0 {
+	rest := args
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
 		cmd = args[0]
+		rest = args[1:]
 	}
 	switch cmd {
 	case "serve":
-		return serve(cfg)
+		port, opts, err := parseServeFlags(rest)
+		if err != nil {
+			return err
+		}
+		if port != "" {
+			addr, err := listenAddr(port)
+			if err != nil {
+				return err
+			}
+			cfg.Addr = addr
+		}
+		if err := serve(cfg, opts); errors.Is(err, errDaemonParent) {
+			return nil
+		}
+		return err
 	case "provision", "install":
 		return config.Provision(cfg, os.Stdin, os.Stdout, term.IsTerminal(int(os.Stdin.Fd())))
 	case "reset-password":
@@ -48,7 +65,10 @@ func run(cfg config.Config, args []string) error {
 	}
 }
 
-func serve(cfg config.Config) error {
+func serve(cfg config.Config, opts serveOptions) error {
+	if opts.daemon {
+		return startDaemon(opts.childArgs)
+	}
 	if err := os.MkdirAll(cfg.DataDir, 0o755); err != nil {
 		return err
 	}

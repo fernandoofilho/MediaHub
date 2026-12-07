@@ -19,7 +19,14 @@ Subir o servidor local:
 
 ```sh
 ./bin/mediahub serve
+./bin/mediahub serve -p 9000
+./bin/mediahub serve -p 8080 -m
 ```
+
+Flags do `serve` (também funcionam sem escrever `serve`, por exemplo `./bin/mediahub -p 9000`):
+
+- `-p` — porta TCP; sobrescreve `MEDIAHUB_ADDR` (equivale a escutar em `:<porta>`)
+- `-m` — sobe em segundo plano, imprime o PID e devolve o terminal (útil em VPS; em produção, prefira systemd)
 
 O painel fica em `http://127.0.0.1:8080/login`. Depois de entrar, use **Pastas** para publicar o que terá link público e **API Keys** para gerenciar integrações. **Perfil** e **Segurança** ficam no ícone de conta no topo.
 
@@ -43,7 +50,7 @@ docker compose up -d
 
 Preferência para `MEDIAHUB_*`. `STATICBOX_*` ainda funciona como legado.
 
-- `MEDIAHUB_ADDR` — escuta do processo Go, padrão `:8080`
+- `MEDIAHUB_ADDR` — escuta do processo Go, padrão `:8080` (a flag `-p` tem prioridade)
 - `MEDIAHUB_DATA` — diretório de `mediahub.db` e `images/`, padrão `data`
 - `MEDIAHUB_PUBLIC_BASE` — se definida, substitui a URL gravada no provisionamento
 - `MEDIAHUB_SERVE_FILES` — `1` entrega `/i/` pelo Go; no Docker fica `0`
