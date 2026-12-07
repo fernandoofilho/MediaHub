@@ -1,0 +1,31 @@
+{{define "head"}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · MediaHub</title>
+<link rel="stylesheet" href="/static/app.css">
+{{end}}
+
+{{define "nav"}}
+<header class="top">
+    <a class="brand" href="/dashboard">MediaHub</a>
+    <nav>
+        <a href="/dashboard"{{if eq .Nav "dash"}} class="on"{{end}}>Imagens</a>
+        <a href="/folders"{{if eq .Nav "folders"}} class="on"{{end}}>Pastas</a>
+        <a href="/api-keys"{{if eq .Nav "apikeys"}} class="on"{{end}}>API Keys</a>
+    </nav>
+    <details class="menu">
+        <summary aria-label="Conta">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.25c-4.35 0-7.125 2.235-7.125 5.25a.75.75 0 0 0 .75.75h12.75a.75.75 0 0 0 .75-.75c0-3.015-2.775-5.25-7.125-5.25Z"/></svg>
+        </summary>
+        <motion class="popover">
+            <p class="menu-user">{{.Username}}</p>
+            <a href="/profile">Perfil</a>
+            <a href="/security">Segurança</a>
+            <form method="post" action="/logout">
+                <input type="hidden" name="csrf" value="{{.CSRF}}">
+                <button type="submit" class="ghost wide">Sair</button>
+            </form>
+        </motion>
+    </details>
+</header>
+{{end}}

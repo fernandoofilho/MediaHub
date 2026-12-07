@@ -1,0 +1,11 @@
+/bin/
+/data/mediahub.db
+/data/mediahub.db-wal
+/data/mediahub.db-shm
+/data/staticbox.db
+/data/staticbox.db-wal
+/data/staticbox.db-shm
+/data/images/public/*
+!/data/images/public/.gitkeep
+/data/images/objects/*
+!/data/images/objects/.gitkeep

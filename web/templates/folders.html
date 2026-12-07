@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body>
+{{template "nav" .}}
+<main class="wrap">
+    <div class="heading">
+        <div>
+            <p class="eyebrow">depois do provisionamento</p>
+            <h1>Pastas</h1>
+        </div>
+    </div>
+    <p class="lead">Crie as pastas e publique só as que devem ter link público. O envio só entra em pasta publicada.</p>
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+    {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+    <section class="panel">
+        <h2>Nova pasta</h2>
+        <form method="post" action="/folders" class="upload">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <label>Nome
+                <input name="name" required maxlength="60" autocomplete="off">
+            </label>
+            <button type="submit">Criar</button>
+        </form>
+    </section>
+    <section class="panel">
+        <h2>Seleção</h2>
+        {{if .Folders}}
+        <div class="sheet">
+            {{range .Folders}}
+            <article class="row folder">
+                <div>
+                    <strong class="name">{{.Name}}</strong>
+                    <p class="meta">{{.Slug}} · {{.Images}} arquivos · {{.Created}}</p>
+                </div>
+                <div>
+                    {{if .Public}}<span class="tag on">pública</span>{{else}}<span class="tag">interna</span>{{end}}
+                </div>
+                <div class="actions">
+                    <form method="post" action="/folders/{{.ID}}/public">
+                        <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                        {{if .Public}}
+                        <input type="hidden" name="public" value="0">
+                        <button type="submit" class="ghost">Retirar do ar</button>
+                        {{else}}
+                        <input type="hidden" name="public" value="1">
+                        <button type="submit">Publicar</button>
+                        {{end}}
+                    </form>
+                    {{if not .Images}}
+                    <form method="post" action="/folders/{{.ID}}/delete" data-confirm="Excluir esta pasta?">
+                        <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                        <button type="submit" class="danger">Excluir</button>
+                    </form>
+                    {{end}}
+                </div>
+            </article>
+            {{end}}
+        </div>
+        {{else}}
+        <p class="empty">Nenhuma pasta ainda. Crie a primeira para começar a publicar.</p>
+        {{end}}
+    </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

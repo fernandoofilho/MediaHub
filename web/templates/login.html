@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body class="gate">
+    <main class="card">
+        <p class="eyebrow">entrega de imagens</p>
+        <h1>MediaHub</h1>
+        <p class="lead">O painel administra. O arquivo público sai direto do disco.</p>
+        {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+        {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+        <form method="post" action="/login" class="stack">
+            <input type="hidden" name="next" value="{{.LoginNext}}">
+            <label>Usuário
+                <input name="username" autocomplete="username" spellcheck="false" required maxlength="32" value="{{.LoginUser}}">
+            </label>
+            <label>Senha
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Entrar</button>
+        </form>
+        <p class="fine">A senha é definida na instalação. Alterações de senha ficam em Segurança no painel.</p>
+    </main>
+</body>
+</html>

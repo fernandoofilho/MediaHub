@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+if ! command -v go >/dev/null 2>&1; then
+  echo "Go é necessário para compilar o MediaHub." >&2
+  exit 1
+fi
+
+mkdir -p bin data/images/public data/images/objects
+
+need=0
+if [ ! -x bin/mediahub ]; then
+  need=1
+elif find cmd internal web go.mod go.sum -type f -newer bin/mediahub 2>/dev/null | grep -q .; then
+  need=1
+fi
+
+if [ "$need" -eq 1 ]; then
+  CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o bin/mediahub ./cmd/server
+fi
+
+exec ./bin/mediahub provision

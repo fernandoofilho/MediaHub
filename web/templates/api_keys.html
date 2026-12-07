@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body>
+{{template "nav" .}}
+<main class="wrap">
+    <div class="heading">
+        <div>
+            <p class="eyebrow">integrações</p>
+            <h1>API Keys</h1>
+        </div>
+    </div>
+    <p class="lead">Use no header <code>X-API-Key</code> ou <code>Authorization: Bearer</code> para enviar imagens pela API.</p>
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+    {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+    {{if .RevealedKey}}
+    <section class="panel reveal">
+        <h2>Chave gerada</h2>
+        <p class="url full">{{.RevealedKey}}</p>
+        <button type="button" class="ghost" data-copy="{{.RevealedKey}}">Copiar chave</button>
+    </section>
+    {{end}}
+    <section class="panel">
+        <h2>Nova chave</h2>
+        <form method="post" action="/api-keys" class="upload">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <button type="submit">Gerar API key</button>
+        </form>
+    </section>
+    <section class="panel">
+        <h2>Ativas</h2>
+        {{if .APIKeys}}
+        <div class="sheet">
+            {{range .APIKeys}}
+            <article class="row folder">
+                <div>
+                    <strong class="name">{{.Prefix}}</strong>
+                    <p class="meta">criada em {{.Created}}</p>
+                </div>
+                <form method="post" action="/api-keys/{{.ID}}/delete" data-confirm="Excluir esta API key?">
+                    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                    <button type="submit" class="danger">Excluir</button>
+                </form>
+            </article>
+            {{end}}
+        </div>
+        {{else}}
+        <p class="empty">Nenhuma chave encontrada.</p>
+        {{end}}
+    </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

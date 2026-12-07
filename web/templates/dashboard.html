@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body>
+{{template "nav" .}}
+<main class="wrap">
+    <div class="heading">
+        <div>
+            <p class="eyebrow">painel</p>
+            <h1>Imagens</h1>
+        </div>
+    </div>
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+    {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+    <section class="stats">
+        <article><span>Imagens</span><strong>{{.Stats.Count}}</strong></article>
+        <article><span>Armazenado</span><strong>{{.Stats.Bytes}}</strong></article>
+        <article><span>Reutilizações</span><strong>{{.Stats.Reuse}}</strong></article>
+        <article><span>Pastas públicas</span><strong>{{.Stats.PublicFolders}}</strong></article>
+    </section>
+    <section class="panel">
+        <h2>Enviar</h2>
+        {{if .PublicFolders}}
+        <form method="post" action="/dashboard/upload" enctype="multipart/form-data" class="upload">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <label>Pasta
+                <select name="folder" required>
+                    {{range .PublicFolders}}<option value="{{.Slug}}">{{.Name}}</option>{{end}}
+                </select>
+            </label>
+            <label>Arquivo
+                <input type="file" name="file" accept="image/jpeg,image/png,image/gif,image/webp,image/svg+xml,.jpg,.jpeg,.png,.gif,.webp,.svg" required>
+            </label>
+            <button type="submit">Publicar</button>
+        </form>
+        {{else}}
+        <p class="warn">Nenhuma pasta publicada. <a href="/folders">Escolher pastas</a>.</p>
+        {{end}}
+    </section>
+    <section class="panel">
+        <div class="rowline">
+            <h2>Arquivos</h2>
+            <form method="get" action="/dashboard" class="filters">
+                <label>Pasta
+                    <select name="folder">
+                        <option value="">Todas</option>
+                        {{range .Folders}}<option value="{{.Slug}}"{{if eq $.Filter .Slug}} selected{{end}}>{{.Name}}</option>{{end}}
+                    </select>
+                </label>
+                <button type="submit" class="ghost">Filtrar</button>
+            </form>
+        </div>
+        {{if .Images}}
+        <div class="sheet">
+            <div class="row head">
+                <span>Preview</span>
+                <span>Arquivo</span>
+                <span>Dimensões</span>
+                <span>Tamanho</span>
+                <span>URL</span>
+                <span></span>
+            </div>
+            {{range .Images}}
+            <article class="row">
+                <div class="preview">
+                    {{if .Public}}<img src="{{.URL}}" alt="" width="96" height="64" loading="lazy" decoding="async">{{else}}<span class="ph">sem link</span>{{end}}
+                </div>
+                <div>
+                    <strong class="name">{{.Name}}</strong>
+                    <p class="meta">{{.Folder}} · {{.When}} · {{.Hash}}</p>
+                </div>
+                <div>{{.Dims}}</div>
+                <div>{{.Size}}<p class="meta">{{.MIME}}</p></div>
+                <div>
+                    {{if .Public}}
+                    <p class="url" title="{{.URL}}">{{.URL}}</p>
+                    <button type="button" class="ghost" data-copy="{{.URL}}">Copiar URL</button>
+                    {{else}}
+                    <p class="meta">não publicada</p>
+                    {{end}}
+                </div>
+                <form method="post" action="/dashboard/images/{{.ID}}/delete" data-confirm="Excluir este arquivo?">
+                    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+                    <button type="submit" class="danger">Excluir</button>
+                </form>
+            </article>
+            {{end}}
+        </div>
+        <div class="pager">
+            {{if .HasPrev}}<a href="/dashboard?page={{.PrevPage}}{{if .Filter}}&folder={{.Filter}}{{end}}">Anterior</a>{{end}}
+            <span>Página {{.Page}}</span>
+            {{if .HasNext}}<a href="/dashboard?page={{.NextPage}}{{if .Filter}}&folder={{.Filter}}{{end}}">Próxima</a>{{end}}
+        </div>
+        {{else}}
+        <p class="empty">Nenhuma imagem nesta lista.</p>
+        {{end}}
+    </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

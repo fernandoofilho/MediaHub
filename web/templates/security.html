@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body>
+{{template "nav" .}}
+<main class="wrap narrow">
+    <div class="heading">
+        <div>
+            <p class="eyebrow">conta</p>
+            <h1>Segurança</h1>
+        </div>
+    </div>
+    <p class="lead">Depois de trocar a senha, todas as sessões são encerradas.</p>
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+    {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+    <section class="panel">
+        <form method="post" action="/security" class="stack">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <label>Senha atual
+                <input name="current" type="password" autocomplete="current-password" required>
+            </label>
+            <label>Nova senha
+                <input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="72">
+            </label>
+            <label>Confirmar nova senha
+                <input name="confirm" type="password" autocomplete="new-password" required minlength="10" maxlength="72">
+            </label>
+            <button type="submit">Alterar senha</button>
+        </form>
+    </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

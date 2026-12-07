@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>{{template "head" .}}</head>
+<body>
+{{template "nav" .}}
+<main class="wrap narrow">
+    <div class="heading">
+        <div>
+            <p class="eyebrow">conta</p>
+            <h1>Perfil</h1>
+        </div>
+    </div>
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+    {{if .Notice}}<p class="notice" role="status">{{.Notice}}</p>{{end}}
+    <section class="panel">
+        <form method="post" action="/profile" class="stack">
+            <input type="hidden" name="csrf" value="{{.CSRF}}">
+            <label>Usuário
+                <input name="username" autocomplete="username" spellcheck="false" required maxlength="32" value="{{.Username}}">
+            </label>
+            <label>Senha atual
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
